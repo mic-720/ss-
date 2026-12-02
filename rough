@@ -1,0 +1,2028 @@
+
+Skip to main content
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Kumar, Satyam
+Work
+Kumar,
+M365 Copilot (Premium) 
+
+
+
+Work IQ
+
+Auto
+
+
+
+
+Pashindla, Kishore (Decoded) 0:09
+
+In the last session, we looked at.
+
+database concepts.
+
+Along with some validations, the input validations.
+
+So as part of the continuation of database concepts, so we have...
+
+Obviously, this topic is not explicitly highlighted anywhere in the material as a separate topic, but definitely the topic what we are going to cover in the first session is around this.
+
+And some of you, or most of you, might have already gone through it.
+
+We call this one as acid principles.
+
+The majority of relational databases normally support ACID principles.
+
+Apart from this, sometimes people also talk about...
+
+I'm not sure if you have heard about this term before.
+
+EF card rules.
+
+It's not the concept associated with today's topic, but I would recommend you to cheque what this EF chord rules means, how many rules are there. So there are 12 rules, I believe. Yeah, so 12 rules. And those rules actually describe what a relational database is.
+
+must do and how many rules the relational databases must support out of 12. Not all 12 rules are supported by relational databases like MySQL or SQL Server or even Oracle database, but at least they support about 8 to 10 code rules.
+
+So it's worth to cheque.
+
+And again, you may just not involve any kind of the task related to database or data engineering or database administration or database design or developer role as a software engineer, but it's worth to cheque what these EF card rules are.
+
+If you already know, just just make it order and revise it.
+
+But it is an interesting topic to have a look.
+
+ACID principles, every letter, just like solid principles, ACID principles represent something. Maybe one of the members from, oh, members from your side, if you can just describe what is meant by ACID principles from your perspective.
+
+If you have heard about it or used it, we'll just make a note about that concept, because the examples what we have in lab or the example kit, they just directly or indirectly point to the about these properties.
+
+Any member would like to take this opportunity to talk about asset principles, if you know something about it.
+
+Yes, Jain.
+
+Every letter has some significance.
+
+A quick introduction to this principle and then we can just see examples.
+
+Gadale, Srushti 3:35
+
+Hello, Kishore, is my voice audible?
+
+Pashindla, Kishore (Decoded) 3:38
+
+Yep.
+
+Gadale, Srushti 3:40
+
+So, I said stands for is for atomicity. It means that either a transaction is fully complete or it is fully not complete, like there is no middle state.
+
+Pashindla, Kishore (Decoded) 3:54
+
+Yeah, it's like a do do everything or do nothing.
+
+Gadale, Srushti 3:54
+
+But.
+
+Or do nothing, yes. And C stands for consistency. So the transactions always go from one valid state to another. It can, like if I am withdrawing 500 from my bank account, the total should be minus 500 from like the money I have.
+
+Pashindla, Kishore (Decoded) 3:59
+
+Excellent.
+
+Gadale, Srushti 4:19
+
+So it has to be consistent. And then I stands for isolation, where two transactions which are happening at the same time should be completely isolated and should not have.
+
+If they are using the same variable, suppose they should not like cause any error in their own separate transactions.
+
+And D is for durability that even if there is any problem or some sort of error, it should still not lose some kind of data.
+
+Pashindla, Kishore (Decoded) 4:56
+
+Yeah, it's like show always
+
+Show always committed data, in other words, even if the server crashes just right after the commit, so it should still survive that transaction. So that is one thing. Yes, the durability means once the data is committed, it's committed. So there's no other alternative state. That's something you can just highlight.
+
+Yeah, it's about the transaction commits here. So once maybe you can just highlight, thank you for the response. Once the transaction is committed.
+
+It must be, it must be.
+
+Durable.
+
+That means it has to be persisted, durable for the next, you know, events, whatever. So it has to be there.
+
+So the first thing, yes, the atomicity is one thing, yes. There is a possibility that when you execute SQL statements as part of your application, there is a possibility that maybe one SQL statement may fail as part of the group of activities. Majority of cases, the example is given like account, bank account example.
+
+So transfer amount from one account to another. And if one account is debited, so and so amount, and the same amount has to be credited into another account, if, of course, if there is the transaction between two accounts, moving funds from one account to another. So if one of the transaction fails,
+
+maybe the second transaction fails, couldn't execute the statement, and it couldn't deposit the amount into the destination account or the target account. So all transactions must be rolled back. So the databases generally take the responsibility of supporting asset principles. Automatic is one of them.
+
+So if once the one transaction started and other transactions are depending on that particular existing transaction, so it has to be grouped together. I mean, the kind of the SQL operations or database transactions must be grouped together if they are.
+
+aligned with one particular objective, and if one of the transaction fails, it is the responsibility of the database to roll back, or it is the responsibility of programmer, where a programmer may have to write some extra logic to begin the transaction and end the transaction.
+
+in a way, the transactions are executed as a group of transactions or just one transaction. In other words, if anything goes wrong, it should just simply roll back.
+
+Otherwise, there is always going to be inconsistency.
+
+And the consistency generally talks about the constraints. You know, so when you highlight or when you include some constraints in the database, let's say a table has some constraints, could be one of the constraints you can just highlight, maybe cheque constraint.
+
+Or not null constraint, or maybe a primary key constraint.
+
+These kind of constraints will govern the database consistency, because if you try to execute any sort of the transaction or any sort of the CRUD operations within the database, there is a possibility, of course, the tables may have some constraints, like cheque constraint.
+
+For example, no matter what state the transaction is in, the constraints always have to control the execution of those transactions. For example, if one transaction is trying to put some value into a column, and that value is not actually.
+
+you know, considered by cheque constraint. For example, if the cheque constraint says the minimum balance of an account must be 0, it can't be negative. For example, if the cheque constraint says that, the database has to follow. So that just ensures that there is a consistency between.
+
+one transaction and another because of the existing constraints which are configured.
+
+If there are no constraints in place, the transactions may be executed without having much control, and that may lead to, once again, quite opposite to consistency, is inconsistency.
+
+Next thing, as you pointed about, the transactions must be executed in isolation. Like, for example, if multiple readers or multiple applications are attempting to write something into database. For example, you might have noticed this one, especially when you book.
+
+tickets online. For example, you're booking tickets for a cinema. So you basically go and cheque, maybe sometimes when you look at maybe the number of seats available there, if one of the user or one of the client applications has managed to add that seat or reserve that seat.
+
+as part of the session but not committed any payment yet, the seat is still going to be shown as already booked or already reserved. So it generally happens because that's the logic which is followed because there's a kind of a locking mechanism that triggers.
+
+So, the isolation is nothing but if multiple client applications attempt to write.
+
+then the database must be locked in a way like the other transactions won't be able to see what is happening with that, the existing lock. So some sort of locking mechanism will take place. And again, the locks can be achieved at table level or row level. It depends on the database configuration.
+
+So in other words, it simply says that the...
+
+client applications or the users or the transactions won't be able to see what each of the transaction is actually performing. They need to be executed in isolation just to avoid conflicts between transactions. I think the same rule is applied somewhere in multi-threading also.
+
+If one thread is trying to write something, other thread has to wait until the thread completes writing the stuff. So that way the conflicts can be avoided. And of course the conflicts should be or must be avoided to once again to eliminate or to reduce the conflicts between.
+
+The transactions.
+
+Sometimes people say multiple read operations can be allowed, but not write operations because read, it does not go and change any kind of state of a database. It normally read only operation, so it should be fine as long as it doesn't modify or change the state of database.
+
+That's where the isolation comes in.
+
+The durability, yes, committed data means it's committed purely, it's for the future use. And once the transaction is committed, it can't be generally rolled back. And the durability aspect, it just says, even if the server crashes right after, maybe a few seconds after the crash.
+
+commit transaction or the commit statement, it's already been committed to the permanent storage area. So server crash will still, I mean, the committed data will still survive if the server crashes right after a commit statement. So that means any application which reads that committed data.
+
+can have or can can basically receive some assured data state or database transaction state in other words. So in your the final project like a P5 or capstone project you're working on, if there is any sort of inconsistency.
+
+In terms of transaction management, you need to have a look at all the possible options, whether you just need to trigger a transaction first or begin a transaction and enclose all the transactions to one group.
+
+and end the transaction in a smooth way so that there is a consistency across all transactions. So this topic is just all around the transaction management. Majority of the frameworks, like if you take a look at on EF Core Entity Framework, we...
+
+we've gone through yesterday, it supports the transaction management implicitly. So if any sort of the failure occurs within that ORM process, object relational mapping, EF Core, Entity Framework Core is able to roll back the transaction if.
+
+the transaction is incomplete. But that option or that particular facility may not be available if you go with ADO.NET. So you may have to trigger explicitly commit or rollback command in your application code. So that is one of the example we have in this session. We're going to cheque that.
+
+example, how to surround the group of statements together as part of 1 transaction and how they can survive any sort of issues with one of the statements or one of the transactions. So the transaction management is very, very important topic and a lot of...
+
+the frameworks they support implicitly. But if you choose something other than framework, you may have to verify if the transactions are consistent, the transactions are isolated, the transactions are durable, and so on. So ACID principles, you may have to cheque explicitly.
+
+But majority of databases also pre-configured with the transaction management.
+
+But for the better understanding, better management of transactions, we generally plan to begin the transaction by writing the code, and we also end the transaction by writing the code. So that option is available for developers. It depends on your expertise and depends on your...
+
+role as part of your ongoing journey, you may just have to deal with the transaction management and it's good to have.
+
+Public.
+
+So that is just a quick introduction about asset principles, transaction management. And the topic is around, as I mentioned, it's about understanding how we can control transactions or if something goes wrong. For example, a failure happens.
+
+After saving some changes, whether the new get request or the new API request, let's say a get request, whether that's going to get the committed transaction or uncommitted transaction details, whether it's going to see something as not saved information.
+
+and so on. So as part of the previous sessions example, like as we noticed that when some order is placed for a tea or a coffee, there's a preparing state and there's ready state and a collected state. If something goes wrong between the prepare and collected state.
+
+Protected after ready, for example, whether you know the new request or get request will see the save changes or it will see the failed transaction details, so that is that is the context of this session, but how do the asynchronous database operations fit into API requests?
+
+Like sometimes, yes, you may call a particular method, and that method maybe is dealing with an API, and the API takes time to respond. And what if if something goes wrong by the time the API responds, whether the following code will read?
+
+the actual state, I mean, you know, the response which is given by the API, or it will just come back and say something different. So these are the use cases we are going to cheque using once again await, async, and task. So task with result.
+
+So something we already looked at, but this is from the database perspective. We will look into these asynchronous database operations and how they can fit in an API request. So that's the main objective we are going to cheque now. So I'm just going to bring something onto the screen.
+
+Sop.
+
+I think I've just already launched it. If I can go and...
+
+Not that one, you see.
+
+Yep, so I've already got the template code here. There are a few changes I should make in this particular code to demonstrate transaction management with, of course, the same scenario what we looked at yesterday. And also, yes, some of the...
+
+possible questions are going to be highlighted, may be helpful towards a P5 project if you're consistently using that, you know, the flow of the P5 projects expectation. And yeah, somewhere you will definitely come across about the transaction management if.
+
+if there's anything you are accommodating in your project that deals with database. If not, obviously this is learning outcome. You may just consider for future reference. So as part of the failure aspects, let's try to execute a couple of commands and see how things work behind the scene.
+
+So as part of this example, I will go and launch the server as well as launch some transactions here just to show that consistency. I've got some template code. Again, some front-end stuff is available. In terms of making changes to existing code,
+
+to obviously to demonstrate the transaction management. I will, I think before I go and execute that, so it's better, before I make some changes, it's better to cheque the current state and I hope it's going to launch it without any roadblock. So this is something you already checked in the previous example, SQLite database.
+
+And it's some sort of a continuation to that project and some extended features, like especially about asynchronous programming stuff.
+
+Okay, that's interesting.
+
+That's been provided.
+
+Okay, so that's a surprise. It should be working fine.
+
+Let me.
+
+If not, I've got some other examples anyway to cover, so just bear with me.
+
+Okay, just let me reset this one. I think something is missing from that file.
+
+Give me a second.
+
+Yeah, that's been there, so that's also there.
+
+Okay, looks like it's loaded everything fine there.
+
+I'm just gonna launch this server once again.
+
+Okay, did work.
+
+Not sure what went wrong with this previous.
+
+Okay, so that's just a quick verification just to make sure that the rest of the examples work.
+
+as per the expectation. So that should be okay. Now both are in stable state. There are a few things. I'm going to make some changes. Just to watch out for those changes, especially registration.cs file. I have to make a few changes and then start building some.
+
+other changes. Again, I will repeat the steps or highlight the steps what I'm trying to make some changes in. So in registration.
+
+dot CSS file. I'll be just adding one of the properties somewhere here. If you notice in previous session somewhere we talked about especially when we have gone through the dependency injection of how framework actually supports dependency injection, how.
+
+Singleton objects can be added, scoped objects can be added, transient objects can be added. It just reminds us the dependency injection stuff. So in this application, I'm just going to add one of the registration stuff that's for.
+
+configuring the training failure or the failure, the transaction fails. So in terms of adding this bit, I think I have to just go and add.
+
+So let me put this one here as a first line. In terms of adding this feature, what I'm just trying to add, it's basically an object from the failures class or sealed class. And this is just to inject some failure into the transaction stuff.
+
+and also show how the transaction, if the transaction fails in between, and how that failure will propagate onto a different transaction. So that's something we will be looking at. And in terms of accessing the transaction state, we can write some automated
+
+automated code and in a sense a script code or maybe a shell script or a bash script which can just go and read the transactions whether they are going to be successful or failure. Just to, for example, here we have actions SH file and this code of course is available somewhere here so I was able to trigger.
+
+And all it did was it was just able to execute some series of other statements. I don't have to manually type in all the commands. So that's where the SH file has been provided. And the similar way, so once I make some changes within this, for example, here, I made some change.
+
+And I'll be just executing a shell script, which will go and cheque the failures within the application. And if it spots any failure, it will just show up on the screen. So we'll figure out that. So that's one of the first changes. I'm just going to add here. I believe that's the right place to add.
+
+the statement because sometimes what happens like if you add these singleton objects in not in a right order. For example, maybe this is a good example. If you don't add the registrations in the right order, sometimes maybe the scoped object maybe is expecting the singleton object or a singleton object is expecting the scoped object.
+
+We've seen one error in one of the examples where an object is depending on other object, but the object is not built during the launch of application. So there was a failure in the application. So that's why order is important. You have to make sure that you add these kind of the statements in the application.
+
+the right place or the right location. So this particular registration stuff should work as part of the registration.cs file. There are some other places I think you can add these kind of transactions. For example, here, add Singleton.
+
+add transactions. Okay, so some sort of further transactions you can add or get transaction as well, get transaction service. So, okay, so let's just leave that modification there. If it fails, I'll just come back and fix that one. But just add this failure here or.
+
+Training of stuff, and once you add this, you can go to the Programme.
+
+because there should be some sort of registration process should take place. And that registration process should be right after the user requested IDs here. Once you add this, it basically saves some of the failures or use failures, the failure which I've just introduced in.
+
+to this registration stuff, training failures, and that will be picked by this statement. So it will register or it will load all the failures which are expected to be.
+
+And the next thing is about adding a parameter right after.
+
+You know, the I store in one of the places, actions.
+
+Here.
+
+Okay, so that parameter is required to see the actual result. And in program.cs file, one more change I have to make.
+
+In.
+
+This section.
+
+It's already reminding some sort of asynchronous concept is there. So let me just explain what is happening here. So failures is something which I've just introduced this parameter. What generally should happen? Failure should call a get request ID or the requested the context.
+
+If it just fails in this section, for example, failure after write, because if you notice somewhere, there should be some sort of write operation. If there is any kind of failure happens after write, a write operation, it should gather that information in the next step and show that.
+
+the failure as part of the outcome. Without this, actually what was the statement was? It was just a single statement which will generally go and contact some API and update some stuff behind the scene. And when it comes back, what if the await is still waiting for some updates?
+
+Let me just undo this and explain. If this code was written, let's say, a wait is saying that, okay, store save async and updated state, whatever is there. So try to store that within the system or within the database. But what if, if by the time the response comes back,
+
+Because the wait always makes this, you know, the statement to pause or to wait until the job is completed. What if if something goes wrong by the time the response comes back? And what if if the result.ok shows up to 100, but behind the scenes some failure or some exception is thrown?
+
+So that exception could be related to the transaction, which supposed to be committed, which supposed to be executed in more atomicity way or consistent way or durability or isolation way. But if something goes wrong there and we won't be able to pick those changes from the maybe front end or from.
+
+other part of the application. So we need to capture the failures, we need to propagate those failures, or we need to say, okay, this failure has occurred, and that's the reason the transaction has completely failed, and we can log that information. So this is a failure after write.
+
+code has been injected here. So that is one of the line we should make a note about. So that's where I've just made some change to this one. Again, these instructions will be available for you to cheque as well. In your code, if there is any sort of asynchronous transactions.
+
+sorry, asynchronous communication is taking place, especially when that asynchronous process is dealing with the database. So there is a possibility of exception or there is a possibility of transaction failure and those failure details you must capture and the next level logic must depend on.
+
+on that failure aspect. So that is one of the suggestion. And the few changes I made, one thing I've just added, a registration, a new registration for singleton object, so that the moment application launches again, it will register this object. And this object is used as a dependency injection here as a parameter.
+
+And that allowed me to write a failure start requested, get all the failure details, and propagate those failure details to save async updated. So this one fail after write normally carries some information if you take a look at on the async save async.
+
+There is some sort of the parameter is designed here, fail after write. So by default, it is using the default parameter as false. But if something goes wrong, maybe that fail after state would be true, and that value will be sent to the async one.
+
+mohanty, Saswati 33:37
+
+Ohh.
+
+Pashindla, Kishore (Decoded) 33:49
+
+And depends on the logic again, so the implementation, if you see here somewhere, if it's failure, if this is a condition, so there is some sort of information that has to be triggered, or some sort of code that has to be triggered, depends on the value what comes in. So by default it is false, but there's a possibility that that value will change to true.
+
+So, the block of code will be executed, and you can see that it just basically says that memory has no transaction, and the failure details will be, you know, triggered or executed. So, it just basically throws a save failure exception, and once again, what is this?
+
+So this is an exception clause and this object is going to come back and say, so training failure injected after write and the before commit. So before commit means if you see the last statement somewhere, so it will have, I mean, after the transaction is failed. So before any commit transaction is going to be triggered.
+
+So the exception will be thrown. So we should see some error message coming from that block of code. We just take this one out of the scope.
+
+Leave it here. Okay, so a few changes are made. So there's one more change I have to make in terms of the signature, the method signature in my SQLite order store system. So there's one change I should make. I think it's still complaining for some reason.
+
+I don't know, so I'll just figure out that. Anyway, let's just go ahead and add one more statement.
+
+Yeah, so some change to async. Save async is task related stuff. We have already checked async programming and this is some extra parameter which has been added. And this parameter basically ensures that it's going to capture some information about fail after.
+
+And within this, again, right before the commit statement, I think right here. So I should be able to add one more statement.
+
+Save Async changes.
+
+Aditya.
+
+There you go.
+
+Okay, so I just made some changes and I'm going to create one more file, dot SH file, that will automate the process. And if there is any problem with the code, it should figure it out.
+
+And this code, again, you don't have to hard code it. It's just code available just to automate the process. And again, if it picks some failures, it should be able to show that information on the screen. Let me just go and relaunch this application server or that web server.
+
+and hopefully it will just not break and it just shows up. Yeah, so that should work. And next statement I'm going to execute is failure SH file.
+
+And this failure SH file should, again, all those changes, whatever the changes we've seen there, all the step-by-step process. If you take a look at on this example here, so this message, as I mentioned, training failure injected after write and before commit, so that message is coming up.
+
+From the so-and-so location, what where we have seen, I think we have seen somewhere here.
+
+I think I closed that file. OK, I'll just take you back to that particular file where I made some change. But it's just been thrown by the framework or by the application because I've injected that failure into the system. So if you notice that, one information is important here. So.
+
+First thing looks like it's a 200 message. If you notice that the order has been placed, sorry, it should be a 201 because the order has been placed with the order ID or request ID and it's preparing. So that's the current state. And the next one is ready with failure header 500.
+
+So save as failed because that code, whatever the code which I've injected, so save as failed, this failure.sh file is able to capture that information. And why it's failed, it's giving some reason here. Failed save kept candidate state as.
+
+And whatever the information is right here in the first transaction ID, in the next statement was actually attempting to read. So maybe instead of reading this log, if we go to this section, there are four tasks are executed. One is configuring the order.
+
+placing the order. Once the order is placed, and the order will move to the preparing state, and that's what we learned from the previous session as well. Once it goes there, maybe a legal action statement has been written, moving that preparing state to ready state. It looks like that statement is also.
+
+Correct. The only thing that is triggering here right after this, so there's definitely something went wrong within this and the prepared state. That's why, as part of the third step, we are able to see that when the third step is actually trying to retrieve the transaction details based on the ID.
+
+which has been captured here from the previous step. And that's showing up this message, saying that, okay, the failure, save kept candidate state, candidate state from preparing to ready, it's just gone. But what should generally happen if something goes wrong, it should not keep this ready state instead.
+
+It should preserve the previous state, like preparing, because even in your the game application, if there is any kind of failure or the exception is occurs, I mean exception is triggered, your application logic has to make sure it preserves the previous state, not the new state.
+
+So the new state is here ready because this deliberately this action is being executed on the training failure object after the write operation. It's still changing the state from preparing to ready. So that's not correct because that's something we can prove.
+
+On the next statement, if you see here, there is a next statement which is also showing is able to retrieve the order information as ready, and this ready state is not correct because something went wrong in between the preparing and ready, so it's supposed to have the preparing state.
+
+not the ready state. So that is the exception that something has been triggered and it is conveying a wrong message to the front end or to client. So client may still see, okay, everything is working fine, but something went wrong in between.
+
+and that information is being suppressed and the client is not able to see that error message. So instead, client is able to see the ready state, which is not correct. So it's some sort of a bug in the application and the same thing may happen in your application. So if there are two transactions are performed, one transaction failed.
+
+The transaction must be rolled back, not to change the state from the failure to the passing state, so it's some sort of the combination of the failure and the passing state is shown in this example. So, overall idea is just to...
+
+make sure that your logic has to reveal if there's any failure occurs, it must not suppress it. So that is the key takeaway point. And again, some of the other terminologies are suggested or given. If there is any sort of the state which is entering into the 500 state, let's say.
+
+You know, the 500 reached based on the curl statement or the, you know, the failure.sh statement, we can see it, some sort of server error has definitely occurred, and if the server error occurred and we are still able to receive that, you know, the information as you know, the...
+
+passing or as a stable execution, which is not going to help the decision making. So that's something we can just see. And also, the server also has recognised that failure. If you notice, the server also has recognised and it has given that information right here.
+
+So it means server is able to recognise it. It has got 500 error code there. But in the end, the end result is not actually showing up that information. So how can we fix it? How can we say this has to be, you know, preserved or it must not be a ready state? It has to be a preparing state because something went wrong in between.
+
+Is something like the asset principle what I was we were talking about: if one of the transaction fails, all the transactions must be, you know, failed as well, in the sense rollback. If if one transaction is successful, other transaction is failure, so there must be rollback process.
+
+so that that way the existing state will be preserved like this example. If it's not, then it's going to mislead the overall decision making.
+
+But what we can do, like, you know, for example, we ask AI to fix this problem. Let's say this action route looks like it's failing before, you know, actual commit statement is triggered. Can we just go and update this? Can we add maybe a reply first and let the...
+
+the disc catch up or whatever, so you try to suppress that value, for example, and there is going to be some sort of consequence. So in one of the...
+
+one of the statement, one of the program.cs file. I'm gonna make slight change here. Let's say I've asked AI to fix this. You know, the action route maybe is failing. Maybe it waits for the database before replying, but let's not just waste something.
+
+You know, in terms of responding to the client, if I ask AI to suppress something and the AI goes to the source code and adds some bit here, saying that, for example, here this example on the statement, save sync this example, if I go and make some change to this.
+
+line instead of saying, okay, so don't wait for this transaction, just change this to without a wait, for example, we know this is going to give the warning there.
+
+But if I say, okay, this error, we don't have to wait for the failure message to come back. And let's figure out that later, for example. And if we just remove that async, what would happen? Sorry, await, what would happen? This statement will be executed without waiting for this statement.
+
+to complete its job, the results dot okay will be executed automatically. And that result dot okay may just say, okay, it's 200 message without revealing the actual error message. So it's like a reply first and we can just figure out this exception later stage.
+
+Okay, so if that is the case, it just will bypass the asynchronous programming and we can see that call to this method should have a wait. If it doesn't, then it's not going to be asynchronous programming stuff. So I'll just make some change here and see if it comes back with the
+
+some, you know, the error or complaint or some sort of a recommendation. So we'll just save this.
+
+and we'll execute the build step in Terminal 2 because server still should be running.
+
+And we know that the same warning that comes up here. So build, or because this call is not awaited, execution of the current method continues. That means the rest of the statements will be executed without waiting for this. And that may just lead to some inconsistent result. And if I go and launch.
+
+this without making some change. Again, if I go and launch this failure stuff, and if you see some sort of error, of course, I think this is not actually built. Let me start the server again and run this.
+
+Because I made some change that has to be.
+
+Triggered in server side.
+
+Yeah, with warning, those things are coming up.
+
+And I will execute the call once again.
+
+So once I execute this time, as you can see, there is an order that has been placed and the failure hook did not fire and 200 messages coming up. And if you notice that previous example or the error messages, there is no exception.
+
+Is thrown, because right after the save async method, results.ok is being executed, and it's just gonna show that 200 without revealing what actually happened behind the scene. And also, if you notice here, there's no warning or...
+
+mohanty, Saswati 47:54
+
+Yes.
+
+Pashindla, Kishore (Decoded) 48:13
+
+error that's not triggered because the await is not given because the await is the one which ensures it captures or it will wait for it will wait for that exception message to come back or the exception message to be thrown from the save async method and that.
+
+Leads to an exception message in the console, as well as the execution point, but right now it's skipping the whole process because it's just replying the, you know, the client request or replying to the client request without waiting for, you know, the actual response from the API.
+
+Okay, so that is something we should figure out. And again, so you have to make sure that if there's anything the database invocation or the API invocation is there, you apply a wait so that even if it's coming with some exception message, at least it will have some consistency.
+
+So the route must actually, in the sense like it just simply says that routing must wait for the update. Routing must await saving. Without await, it could just report 200 before the write fails and maybe the await passes the error message.
+
+back to the calling area. So that's important just to add that await again in your code also in the project. Asynchronous programming, there is some scope for you to add asynchronous because maybe one API is communicating with another API. If you don't add await.
+
+So there's a possibility that the response comes back from the second API to 1st API. Maybe it's going to pass a message related to an exception. And if we lose that exception details, eventually it may lead to some inconsistent or inaccurate results which are sent back to the client.
+
+Okay, so that was one of the first sections of the code. And I'll read out for you. This may be just something related to the project work you're dealing with. You have to use this weight stuff in a P5 project, especially when your application is trying to deal with some.
+
+hint feature or integration feature or maybe some sort of multi-services or multiple services communicating with each other. So apply await. When you add or change P5 project routing stuff, look for an await.
+
+In your code, or in the template code, if you're dealing with some existing template, and for every call, for every call between the services, there should be a task that has to be returned, and as you know, that the wait actually brings the task object.
+
+And that task object will have some information, whether it's something related to error or something related to success message. If it's a success message, yes, that should be straightforward, but if it's a failure, that failure information has to be, you know, caught. So, if there's any...
+
+some sort of a suspicious activity is performed during the transactions, that has to be caught as well, instead of swallowing that exception or error without using a wait. So that is the main essence of showing this whole failure and execution stuff.
+
+But yeah, so maybe some bits which are connected to your project, some bits may not be connected, or maybe nothing is connected to your project. But in future, yes, you may come across, especially dealing with databases, transaction failures, await plays some important role.
+
+Okay, let's just go and cheque the atomicity stuff we already checked, but the next section is all about what does it mean for a state update to be atomic. As we have seen the failure in the previous example, that failure was not able to.
+
+Let me just execute as if already highlighted. Let me just bring back to the state. I put back the await and I want to make sure that it's just going to configure out all those statements again.
+
+Okay, yeah, so the state, I mean the next level topic is how can we actually avoid seeing this kind of, you know,
+
+misconceptions or some sort of the missed failures here and how can we capture those failures? How can we assure that okay there is full atomicity is there is like a do everything or do nothing or execute the transactions in a way more atomic way so that if one of the transaction fails there must be some sort of rollback.
+
+And preserve the previous state within the application, so...
+
+In terms of executing, one of the statement is given for you to cheque or verify whether this itself, this particular statement itself is going to show the current state is showing as a ready state, but we can get some understanding whether this is going to work.
+
+even if you try to run one command. So I've just captured that statement anyway for this session. So if I go back.
+
+Just to get this combination working.
+
+I'm going to change the transaction ID.
+
+The transaction ID is right here. I'm going to copy this.
+
+mohanty, Saswati 54:17
+
+Ohh.
+
+Pashindla, Kishore (Decoded) 54:20
+
+I think that should work fine, but I don't want to make some changes to the database or anything. I'm just going to shut down this computer, sorry, this server and trigger this command.
+
+And after capturing the transaction ID or a request ID, so this is like a request ID, I'm able to fetch the information, as we can also see here, right here, but we can fetch after writing the state into the database, even after failure.
+
+So if you see here, the transaction state is changed from preparing to ready.
+
+which is not good. So something, if something goes wrong in between, this must be shown as preparing and how can we fix it or what sort of steps we should follow. So that's where the isolation, that's where the atomicity comes in.
+
+So to achieve this, I need to make some changes in my code. That code aspect I will just show right after where do we have to, how do I make these changes together and how do I make these things together? So that's something I will highlight. So if I go back.
+
+Into this section.
+
+Yeah, let me just figure out which line I should go and...
+
+I don't want to end up saying or modifying some wrong state.
+
+Okay, so in this file, this is correct to say, so there is definitely some place where I can, this is where the actual save process is happening. So within that save method or save async method, I can begin with one of the first statement.
+
+showing as a begin transaction. And in proper SQLite code, we have one example. I'll go and show that one shortly.
+
+This is about the game-based application-related stuff, so...
+
+Every time you see a kind of transaction, like whether they insert or update or delete, those kind of transactions take place within. As you can see here, this method, save changes async, will perform some insert statement. So if any of the statement fails, for example, even single or default async,
+
+or two row there is a mapping stuff is going on. Everything has to be within a transaction. So atomicity achieved or atomicity is achieved in database transactions with a begin transaction statement. So you write a begin transaction statement at the tops.
+
+top level statement and you wrap is like a try block. You write a try block and then you wrap every single statement that maybe is able to throw an exception in the try block. You normally keep those things in try block and then you write a catch block. So if something goes wrong in a try block.
+
+a catch block will be executed. It's something similar to that idea. So you have to place a begin transaction statement. And this begin transaction statement basically says asynchronously starts a new transaction. As you can see some description about this. And Entity Framework Code does not support multiple or parallel operations.
+
+in general, but this begin transaction should actually ensure whatever the transactions which are going to be executed here, they all are going to be executed as part of 1 transaction. So if any of the statement fails here, like some sort of exception, it is the responsibility of that transaction to roll back.
+
+So if all transactions are executed according to atomicity, so it should just go and commit. So that means at the end of the statement, what you generally write, you just write a commit statement. As you can see that the AI is able to give me that suggestion, the same statement.
+
+what I was going to copy from the code snippet and paste it here. But AI knows that I have returned this begin transaction here and it knows that it has to be a commit async. So begin transaction, commit, explicit commit has to be there. So in this case, what generally happens if all the transactions are executed safely or without any failures,
+
+The transactions will be committed.
+
+If one of the transaction fails, one of the statement fails here, maybe this is the one which is going to fail or which is going to throw error. If this statement fails, what generally should happen? This transaction should be rolled back automatically. So that is going to be taken care by the begin transaction and commit transaction. If everything goes well, commit.
+
+If not, the using keyword will also ensure that this resource will be closed automatically. I think we've seen somewhere in exception handling method block. In C#, we use using. That means it's like a drive with resources in Java.
+
+It will create this begin transaction, and once the code ends, it will just basically release that transaction. It will also ensure it will call the rollback method implicitly. Okay, so let's save this code and restart the server.
+
+Those 2 lines should be sufficient. You don't have to write some lengthy code, so begin transaction and commit should be sufficient.
+
+I'm just going to execute this command once again. Failure command.
+
+One thing you will see, the third line.
+
+Third line has changed. Previously, it was throwing some error. If you notice that the fail, fail, save, kept, candidate state, and so on. So third statement, and that statement is changed now. So third line is changed to get after saved, failed, exact, you know, exactly the preparing envelope.
+
+And the remaining stuff looks, you know, straightforward, but it is revealing something went wrong. And also, if you notice that there is no explicit, the exception statement is written here. But one thing just ensures that third line has changed, like 500 messages not coming up.
+
+Because it has managed to undo the transaction, and it is saying that get after save failed exactly the preparing envelope or the preparing state, and how can we ensure like what kind of things have triggered place triggered in this one here, where exactly the rollback has?
+
+As a code or rollback is executed, so there's no rollback statement in this particular code, but definitely it has happened, or it happens when a wait using combination is used, so that's where it generally happens, because when the...
+
+When something goes wrong here in this particular block of code, this object will be released automatically, or it will be disposed when it disposes the statement without a commit. If you notice that without a commit, definitely it's going to roll back, so if there's no commit statement.
+
+there must be some rollback already. So that is the statement. So if there's any question which is asked, if you take some quiz question in future, so we are posting those quiz questions also, lists in future if you want to take up. So you will see that if any transaction fails.
+
+within that begin transaction section, it will basically dispose all the uncommitted stuff or it will dispose all the transactions which are not committed because it won't let that commit transaction to be executed if something goes wrong in between. So that's how things work. So that means that.
+
+Keys in your C code, if you need to achieve that begin and end transaction stuff, you have to use async using combination, so that way you can ensure that if something goes wrong between these the statements, it will be in a rolled back automatically.
+
+But there's no explicit statement written in rollback to demonstrate rollback, but that generally happens the moment you write using a wait and using combination.
+
+Gadale, Srushti 1:03:10
+
+I was.
+
+This photo is for.
+
+Pashindla, Kishore (Decoded) 1:03:18
+
+Okay, so the next level.
+
+Gadale, Srushti 1:03:19
+
+Sure, the.
+
+Pashindla, Kishore (Decoded) 1:03:27
+
+Some sound, background sound. Okay, so that is one of the statement we should be aware of. And let me just go back and cheque what next we have.
+
+How can we basically ensure that this is something is going to work in the browser section as well? I think we can just go and straight away cheque that the browser. Let me just launch this again. The server will be running, server will be executing its job.
+
+But...
+
+Okay, yeah, I think I can just show that example. Just like the way yesterday we checked a few things on the browser. So DevOps, let me bring that browser tab.
+
+And similar process. And again, there is a possibility that we will go and inspect few things, cheque the networking stuff. And what generally happens, yes, with the current state. We click on the new order, just like yesterday's example we checked. So that looks straightforward.
+
+And we also click on preparing. So that means two steps are done. And the third one is about this. Fail next save needs this training failure stuff. If you click on that or cheque this tech box, in other words, you are just activating that failure or the.
+
+Bug, which is already there in the code, and if you click on now somewhere, you know, ready, so the same message what we have seen, or a similar message what we have seen in the console, so once again it comes up, and again this is an error message is thrown.
+
+On the...
+
+on the screen because it's been enabled, but we can disable it, but to suppress the, you know, error messages, which is not actually good, but we can customise few things to see like how things work behind the scene.
+
+You can once again click on load and that looks okay. Now it's preparing now in terms of yes, creating a new object after load order. What generally happens? So it just a status showing as a preparing.
+
+But once again, if you click on Reddy.
+
+And that should be just moving to ready state without throwing any error. Only in this case, like if you cheque the checkbox, it will throw that error. But, you know, the failed, the save does not break or must not break or shouldn't break this page and shouldn't throw error.
+
+You can comment out a few things in your code, and those comments will basically ignore that error message. For example, if I go back to Programme.
+
+And if I make some changes to this code, let me just make some changes.
+
+I will try to put this one in the strive block and suppress things.
+
+Within the programme block.
+
+Okay, yeah, that should be just avoided. Just like yesterday session, yes, we can skip some errors if we want to suppress. If you notice that there is an empty catch block, which is not good. Usually the static code analysis or sonar cube or some sort of the scan, the static code analysis scan stuff will pick these kind of.
+
+things. And if you write any catch block without revealing the exception message, and it should most likely will suppress that error message, will not show it up on the system. I'm just going to relaunch the server and also restart this.
+
+just to ensure that it's going to pick those changes.
+
+And if you see here, so the failure, it's not actually captured. So this is kind of a message in the console, it shows up. But as part of browser, if you go back and repeat the same steps, and you may not see the error message there. So let me just go back to the browser.
+
+If you see that that error message has been suppressed, but usually what should happen, it should be just showing, it should be showing that error message. If it doesn't, so that means there is some bug in your application. You need to make sure that you fix that bug.
+
+You need to make sure that the messages are sent. So this is something, I mean, this particular, the two-step process which I followed.
+
+It is something related to the project requirement P5. And again, you should use this in your project area where the exceptions are introduced, failures are introduced. And you have to monitor those ones and show as part of evidence that you are dealing with that.
+
+the exceptions and not swallowing that exception message by means of writing empty catch blocks. If there's anything empty catch block, you have to search for it. You have to make sure that it just comes back with the exception message. You have to enable it. You have to show the error message. But this is just to show that there is a possibility that existing code.
+
+block you're dealing with may have some bugs. And as part of analysis, as part of static code analysis, you have to generate those reports, capture those reports, put them in the evidence section, and show that if the code is written this way, it's going to throw or hide the information.
+
+Or if the code is not actually written according to the industry standards, it may just reveal the stuff which is not supposed to be whatever. So.
+
+Again, this is just an example to show maybe there is some.
+
+bug or any kind of failure details which are not captured.
+
+and you have to make this one. Again, this sort of code maybe is added by AI, so that's why the AI reference is given here. Let's say you are asking AI to fix some problem. Even the previous session I did mention, if you are asking the AI to fix some problem, again, it may just go and add some code.
+
+Again, we just say AI will give the corresponding response based on its understanding or learning of the existing code base, but there's always some sort of review is required and you are the one you must decide whether you want to keep that code or discard. For example, in this case, I will just go and...
+
+discard that code. I do not want to suppress any sort of error message. I want to see the error message on the screen and I will just go and ignore that fact. And I mean that particular latest change, I've just reverted it and now it should just work fine. And just to make sure that it's.
+
+going to come back with the result what is expected. I'll show it.
+
+And it's always better to, again, you have to customise a few things if you need to. And if you click on that, the error message is coming up. At least the front end developer will be able to write some logic based on this error message. And the front end developer will be able to customise saying that, okay, there is something wrong.
+
+Maybe not the stack overflow or the stack trace message, but some custom message you can just write in the catch block, and that catch block should reveal. And again, after just enabling it, you can still go ahead and execute. For example, I can load, I can prepare.
+
+And then read again, it depends on the checkbox if you select or deselect. So yeah, so just an example and a couple of other things I thought I will just show in this session. So let me just quickly take you to those examples. And who knows, maybe you are going to require.
+
+to follow these steps. And if you think that there is some sort of the database connexion stuff or the sort of database transaction stuff you're dealing with, and you can install SQLite, you can basically cheque some of the things, command line as well. So one of the example I thought I would just touch base here.
+
+Let me just go and execute a SQLite 3 and...
+
+Accounts or DB, for example.
+
+Just trying to execute that code. What generally happens? I've installed SQLite already on this machine. I'm able to enter into that block and I've got a few code snippets to just run through. They're all related to.
+
+related to the transaction management. So let me just bring that code here.
+
+And again, you don't have to memorise all this bit, but just to show a few things, select star from.
+
+From accounts.
+
+account stable. I think they should be created somewhere here, account stable.
+
+No such table executes.
+
+Yeah, I think it didn't trigger whatever I've executed.
+
+Is it done?
+
+That should be okay, so that should work actually.
+
+Just give me a second. So I'm just going to execute one after the other.
+
+I think something has failed on this state.
+
+Okay.
+
+Mohd.
+
+That should be fine, right, more.
+
+Is like basically analysis stuff like logging that something is configured.
+
+While mode is there, verify and execute stuff. Let me execute one after the other.
+
+Dh.
+
+Just want to show that begin and end transaction that works now. Let me go and show selects.
+
+My accounts.
+
+Okay, there's nothing there. That's good. At least the table exists.
+
+And there are a couple of records, just going to log.
+
+Yeah, a couple of records are there, and the balance, if you see here, the first account member, 100, and this is 50. If I go and execute any command that bypasses or violates the principles, there's something I just want to show on this.
+
+Oh.
+
+In this example.
+
+Let me bring this one here for a better view.
+
+So in raw SQLite queries, or if you write any SQL statements, not within your C# code.
+
+You generally write a begin statement to start the transaction, and you apply the begin transaction here, but once you start the begin transaction, so anything you keep within.
+
+that begin and roll back. So if all statements are going to be executed or if all statements execute successfully.
+
+There will be no problem with the transaction, so everything works fine. But just in case if any of the statement fails, for example, if this transaction fails, if you take a look at on the first customer or account holder.
+
+Let me show it, this one.
+
+The account holder one has the 100 as a balance, but if you cheque the constraint here, not null and cheque constraint, the balance value has to be greater than or equal to 0, so cheque constraint is applied.
+
+So when there are some constraints are applied within the database table or database, constraints always going to govern the data input. And constraints are going to ensure there is a consistency in our database. So in ACID principles, what we looked at the 2nd letter.
+
+Automatic is one thing, and the consistency is another thing. Consistency is all about the rules which are going to control the data input. If there's any kind of violation of that rule, then the database will simply throw exception or error, and it will just basically not.
+
+allowed the transaction to take place. So in the given example, this one fails, as we know that the comment also says, because of the constraint. If the balance minus 150, so that means it's going to go into negative, and the balance cannot be negative according to that cheque constraint.
+
+So this transaction will fail because this transaction fails. The rest of the statements should be rolled back in a way like, yes, it should roll back and do nothing. For example, the first transaction updated something on the first account. Sorry, the ID equal to.
+
+so that account is going to have some extended or incremented value, but that value should be rolled back. So if you don't write begin statement, there is a possibility that this statement will be successful. This one will be failure. So if you are moving funds from one account to another account, for example, and the second transaction is failed.
+
+And if you don't apply proper transaction management, so there is a possibility of inconsistency. So in real world, it generally happens if one payment transaction or the payment started and all other processes must be executed. If there is a network issue, there is an API issue, there is some sort of payment gate.
+
+page to whatever the transaction which was initiated, that should be rolled back. So it can't simply debit your account or someone's account without completing the transaction. Complete transaction means it's end-to-end result. So atomicity can be achieved in SQLite or in any other database.
+
+by means of writing the begin transaction, and of course, commit if everything goes well. But in this case, definitely we know that there is going to be some error, so that's why we apply rollback. So if you cheque some of the SQL fundamentals in terms of transaction management, it will definitely teach you something. But we also cheque the same kind of feature.
+
+In our C code, await using is going to do that job, await using, especially when await is done on the begin transaction, and there's no explicit rollback here because the C is going to take care about that transaction management if you write the begin transaction and commit here.
+
+If something goes wrong in between, C will take care about it because of this await and using, and it's worth to mention this, so you have options to play around with these fundamentals in your own time, but if the database is not something is relevant to your project.
+
+at this stage, but in future as a developer, back end developer, I'm sure like transaction management is something you will come across and it may help you there. So depends on the context again, just revise and practise these topics, revisit and ensure that you are actually familiar with.
+
+these topics. So asset principles and EF code rules also important. I would suggest you to review those EF code rules and have some.
+
+you know, the practise in going. So yeah, just to conclude, once again, this statement which I've copied, obviously there's a purpose. I'm just going to execute that block. Hopefully it will trigger what I want to see.
+
+And yeah, cheque constraint as you know that there is some failure and it should still bring the balance something back to. So I think that it has executed because the previous statement I already executed. I think something is not triggered, but in reality what should happen, it should put back the amount.
+
+whatever the amount was there.
+
+in the accounts. So it didn't trigger, but you have to cheque maybe one after the other, the statement you execute, because not a complete programme. It has some sort of a block of statements. But when you practise using a command line, if there is any case, you can just execute 1 transaction at a time.
+
+I mean, one statement at a time and see how the rollback actually works. If the rollback is not triggered explicitly, you just try to trigger that rollback.
+
+Um...
+
+And see if that one brings back. Yes, because rollback didn't trigger. So obviously it didn't show up that message. The rollback has to be triggered. But before you commit, you call the rollback. If you call commit and you call rollback, it won't work. OK, so remember that point. Once the commit is executed, it's committed. That's where the durability aspect comes in.
+
+Okay, I think that's...
+
+Had the next session is. Yeah, question sushi.
+
+(R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:22:27
+
+You sure?
+
+Microsoft. Could you please share your screen?
+
+Would you?
+
+With the terminal.
+
+Pashindla, Kishore (Decoded) 1:22:35
+
+Oh yeah.
+
+Yeah, will do.
+
+Speaker 1 (R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:22:40
+
+You're actually in the 1st update statement I did not understand what's the meaning of succeeds but not commented. What is the difference?
+
+Pashindla, Kishore (Decoded) 1:22:50
+
+Yeah. So one of the point is when you start writing the the begin statement because this this is byte actually by default one clarity I have to give by default all databases whatever we use like SQL Server, Oracle database, all these databases, they come with auto commit option as enabled. So that's why every time you execute insert Command update Command Delete command they commit the transactions automatically.
+
+But because of this first statement which I wrote as a begin, So what sequel I database does behind the scene it will disable that auto commit option.
+
+Why? Because it assumes that OK, you have started a transaction here or you have just a begin. You have returned a begin statement. That means it assumes that you are going to commit the transaction by writing the commit command explicitly so that auto commit option is going to be disabled. Because of that, what happens? The transaction is actually Registered to be committed but not committed yet.
+
+Because.
+
+The the transaction management is handled in a way like transactions are not committed, but they are kept in a in a loop or in a particular track. These transactions will be committed only if all the statements or all the transactions which are executed here or all statements which are executed here are going to be successful then only it will commit.
+
+So if one of the transaction fails, it will not commit. That's why it says. The comment says that it's not committed yet, because it assumes that you will write some commit statement at some point here. So by default databases come with the auto commit option. That's why we don't realise whether in the transactions are committed by the statement itself or by the the database itself.
+
+So in this context, definitely the commit the transaction is not committed yet, because it's going to wait for the next statement to execute successfully, because this statement will fail because of the constraint. Whatever is written in database and this commit statement is not triggered. That's why the rollback is going to undo all the transactions which are executed. Just imagine if the transaction was already committed.
+
+Rollback has nothing to do with that in the sense it can't roll back a committed transaction according to database rules. So that's why the comment is written in a way like yes, this come this statement is executed successfully but the changes are not persisted into database permanently yet because of this begin statement. So it's like it's just going to wait for all the transactions, all the statements to be executed successfully.
+
+If anything goes wrong, it will keep the option for you to rollback.
+
+Because of the the uncommitted things are already there. You can roll back if you roll back after commit, it won't show any impact. That's the the purpose of writing that comment over there.
+
+Speaker 1 (R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:26:05
+
+OK, Kishore, so my doubt is that when we do select all from accounts, why is Bob showing 200? Because since it is not permanently committed to the database, why is it reflecting the added amount?
+
+Pashindla, Kishore (Decoded) 1:26:21
+
+Yeah. So that should be something related to in the session. Let's let's just.
+
+Go back and execute that comment again.
+
+Speaker 1 (R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:26:29
+
+Can you please execute one statement at a time?
+
+Pashindla, Kishore (Decoded) 1:26:32
+
+Yep, Yep, that's something we can do. So what I'll do.
+
+I will execute this commit statement here begin statement again.
+
+Yeah, it's a good point.
+
+Let's execute this and now I'll do the select star from accounts.
+
+(R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:26:56
+
+It is updated.
+
+Pashindla, Kishore (Decoded) 1:26:57
+
+That's changed, right? It has executed, but are we able to rollback? That's important to make a note. So maybe this is showing here within the session, but are we able to roll back? So I'm not gonna execute this failure statement now.
+
+OK, let's let's just.
+
+Put this one in place.
+
+Failure, because that's the whole purpose of showing the transaction management, right. If it doesn't, then there's no point of talking about this. OK, so this should fail as we know.
+
+And that's failed. And remember that this is still in the begin transaction state and what is the next statement? Yes. So here is a statement accounts Bob shows 200 inside this transaction. We are still in the transaction.
+
+Yep, 200.
+
+Next one is about. Remember, this is a transaction inside the transaction, means it's in isolation. So whatever the queries you execute right after the begin, they all are going to be executed as part of that isolation environment. So maybe if you access this accounts table from a different session and you won't be able to see those changes. OK, so I think I think it's worth.
+
+For me to open another terminal and show it right now it's not. It's until this point it's not committed. It says that this is within the transaction, right?
+
+So what I'll do? Yeah. Let me just do this. It's a very much a important statement. If I open another session and this is gonna be a different transaction altogether. So I have SQLite 3.
+
+Accounts.
+
+DB.
+
+And let me see if the table still exists here, because this is completely coming from a different session.
+
+Yep, so table is there. What do we see here? What do we see the value here? It's not actually visible to other transaction because yeah, because they are not committed yet and another safe way of telling this or indicating that when you begin the transaction, it's actually isolating everything from the other sessions. So that's what the isolation bit what we are actually learning from acid principles.
+
+Speaker 1 (R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:28:58
+
+Yeah, got it.
+
+Not committed.
+
+Pashindla, Kishore (Decoded) 1:29:24
+
+So now.
+
+What I'm trying to see here is only within the transaction, that's why the comment also says Bob Shows 200 inside this transaction only other session won't be able to see it because the transaction has not been committed.
+
+Because I have called this begin, otherwise it would be a different scenario altogether because if I don't call the begin, this statement will be executed and will be committed automatically without even waiting for the rollback or commit transaction to be executed. So now I am able to call. I think that answers the question right, so if I am able to call roll back and I should see.
+
+The value back here because I am within the transaction, I am able to roll back and whatever I am doing within this session, they are unaffected and the Members who are accessing the accounts database in some other session.
+
+(R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:30:07
+
+What?
+
+Pashindla, Kishore (Decoded) 1:30:19
+
+They won't be able to see these kind of internal transaction things which are happening within the isolation environment or isolated this phase. So that clarifies why the the transaction management is essential and also it will take back to the that the board game or game application. So any transaction is performed that has to be committed or rolled back.
+
+And that has to be handled in a more Safeway or efficient way by means of transaction management in C# we can achieve this by means of writing these two statements beginning and end section and in actual SQLite database stuff we are able to achieve we are able to achieve that with the help of begin and rollback combination. But just imagine if I did execute that statement instead of rollback if I say commit.
+
+And I'm sure like you know, those changes will come back. For example, if I say.
+
+Let's do this. Yeah. Why not just we are here within the transaction still and I'll just go and write. I believe this is gonna allow me to execute one thing. Yes, because I've already executed rollback and it has ended the transaction and it says as you cannot commit, no transaction is active. So that means you have to begin the transaction once you call the roll back.
+
+The transaction is already ended, so you can't execute the commit on that one.
+
+I because this comment statement is already worked without begin statement. Let's say. Now if I execute this I should see 200.
+
+Whether that statement should give me the 200, yes it gives because I've already executed the statement without beginning the transaction. That is one of the key takeaway points again.
+
+Hope that clarifies.
+
+(R IND PUN B5 07.040 WAJIR (7) Teams Room) 1:32:19
+
+Yes, thank you Kishore.
+
+I give the...
+
+Pashindla, Kishore (Decoded) 1:32:22
+
+No problem. Alright, so that's solved then.
+
+I'm just gonna. Yeah. So stop recording this.
+
+And let you take a break and.
+
+
+Pashindla, Kishore (Decoded) 0:10
+
+Yeah, when we are going through these bits, so please ask me any questions you may have.
+
+When we try to access any sort of API, we know that definitely there is some sort of involvement of various boundaries.
+
+That includes routing, that includes JSON parsing, maybe some sort of the deserialization and serialisation process will take place. Dependency injection will take place.
+
+And this session is just to connect to those dots again, repeat or reiterate what is the difference between the unit testing and integration testing with suitable examples.
+
+So, the moment you involve a HTTP request.
+
+You send a request from browser or curl command or some command line. But the moment you basically integrate or use HTTP request, an HTTP integration test crosses. Basically, there's some sort of integration test will happen.
+
+So, the integration test.
+
+Involves various steps.
+
+So HTTP integration, test is one of the term you can just highlight. It generally crosses some boundaries and what those boundaries are, what sort of examples we can give. So real boundaries or collaborators, you can just highlight this bit.
+
+or collaborators because it's all about contribution made by different collaborators that makes it possible to conduct integration test.
+
+Unlike if you take a unit testing where you generally cheque only the functionality of a particular method or a function or object, whereas integration test will allow you to go through different types of collaborators, and that's where you highlight collaborators term here.
+
+So it crosses the real boundaries. The HTTP request itself crosses real boundaries and collaborators.
+
+It also goes to the routing process. As we know, there are some endpoints which are written in.
+
+API section or the web service section, so API endpoints are there to recognise those endpoints, there is a need of routing. And once the APIs are recognised, maybe there is a need of some parsing that is also is essential.
+
+Once the parsing is done, maybe there is a need of dependency injection, where some singleton objects or scoped objects or transient objects should be injected into those dependencies. Some sort of real rules are applied. Again, there is a need of the real.
+
+rules that govern actual functionality of application.
+
+And there's a need of some maybe database. So that's another thing you can just highlight. So this just basically indicates that an integration test could involve, you know, multiple boundaries. And those multiple boundaries, again, may be related to server as well. Sometimes all these.
+
+the collaborators, all these participants, they have to just communicate through or with the help of a real Castrol server or the Castrol, you know, the web server. So all these things will communicate. These boundaries, you can just highlight all collaborators.
+
+May communicate.
+
+With the help of...
+
+Let's put this one term like true Kestrel server. So we all know, so by default, when you launch a.NET web template based application, a Kestrel server will be used. And this can be referred as Kestrel process as well.
+
+Among all these collaborators, browser is somewhat independent.
+
+because the browser is at client side, whereas these collaborators are at server side. So you open a browser, you send a HTTP request, and within the application process or the request and response flow, there is some combination of various steps that would involve.
+
+Whether your test will communicate with a couple of boundaries or all these boundaries till the database where the transactions are normally persisted.
+
+or the response is coming back all the way back to the client in terms of HTTP response, let's say. So they all are connected and it is the responsibility of integration test to ensure that nothing is going to break in between these. If anything happens, yes, the test will just come back and say this is a failing test.
+
+So integration test will aim at testing each and every the collaborator or the boundary, in other words, and come back with passing or failing test.
+
+Every run, you basically execute.
+
+Let me just find that.
+
+Every run or every execution.
+
+Get a new, get a new workspace.
+
+You know, so in the sense, like a new workspace means it can a kind of explicitly created some isolated environment or workspace. And also sometimes every service will have its own database.
+
+So if there are some tests which you have or you conduct on one particular or as part of 1 particular database, one particular workspace, and that may not be relevant to other sorts of tests, may be related to other services.
+
+So every rejection that comes from the response comes from database rejection or the rules are rejecting, maybe the parsing issues or routing issues, any rejection that has to be asserted in the test case methods we write.
+
+So it could be a status or exact code, maybe non-empty, you know, the values, or maybe get values and so on. So you normally assert those ones. That means when you break down all these bits, you try to normally create some fixture. What fixture means what needs to be tested.
+
+That is part of a range.
+
+It's not new. So this term we already heard about. So you create something here and then you basically say act. That's where it just involves some of this processes. And then finally, you will just basically try to conduct a cert statement.
+
+I mean, you call asset keyword or asset function, and that's where you basically ensure you test both the rejection stuff and the accepted stuff, both. Okay, so that is that is something is a baseline for this particular session, but what kind of changes we make?
+
+what kind of, you know, the examples we see. So they all are related to the upcoming, the example code snippet. I think this is the one we should look into.
+
+Let me just close. Yeah, that's number six. So what sort of changes or what sort of the integration tests we will see? So comparison between the unit test and integration test has to be there as well. For example, if you conduct a unit test, what you would normally cheque, so you would maybe.
+
+Just cheque some of the rules. OK, so this is one of the examples. So if you conduct any kind of unit test, you may be just able to test one particular behaviour or the function. So in unit test, you will write some test case methods.
+
+And you call this method like apply method, you try to cheque the what is the order state, whether it's from moving from preparing to ready, ready to collect or collected state or not. So this something is we've already checked in the previous session, but in unit test you will conduct the test something related to.
+
+A particular function.
+
+But in integration test or HTTP integration test, you will cheque whether the running API is able to respond to the, you know, to the client request or not. You will use HTTP client, you will conduct the integration test with the help of running API.
+
+and with the help of using HTTP client. So HTTP client could be a Postman service or a Postman agent, or it could be a curl command you write, it could be some HTTP request you write within VS Code, but integration tests involve HTTP client.
+
+as well as the running API.
+
+The unit test basically will focus on only the rules which are specified inside a function. It cheques only the rules which are given or which are specified only in function, whereas integration test will involve routing, parsing, dependency injection, real objects, and so on.
+
+
+What exactly unit test aims at catching means? Unit test aims at catching if there's any rule which is written incorrectly, if there's any if statement or some sort of business logic written inside a function incorrectly or not, it will aim at catching a wrong rule.
+
+A rule or wrong step?
+
+Whereas an integration test will cheque the wrong rule apart from that wrong status. That means a return value like 200 or 204, I mean 201 or 404 or 500 series error messages.
+
+Integration also tests about the missing registrations, like, for example...
+
+It will also cheque some of the collaborators like these, some of the dependence objects. So if there are objects out there, which are there, these objects are serving the actual purpose or not. So they will look into those, the bits like integration test. Whereas unit testing, it's just going to cheque only.
+
+the behaviour of a function, and that function may be just isolated completely with the help of mock object, and the mock object will just create some dummy simulation of the behaviour of apply method, for example, and then it just gives the response, and the response will be compared with some assert statement.
+
+In order to say this, the actual value and expected value both are matching or not.
+
+Okay, so that's the baseline for this to understand. And now I'm just going to bring some test case methods into the project scope. Let me start. I think there's only one terminal is sufficient for this whole session this time.
+
+because it's all about going around the test cases. Okay, I'll bring some sample code snippet here for this example.
+
+And in this example, if you notice, this is a new folder and this folder has a test case.
+
+methods or test case behaviours. If you see here, the program.cs. So right now there are no valid statements written in this section, but we're going to get something very soon. And because this project is a new project or the new folder, so there is a need of some sort of.
+
+validations or some sort of cheques should take place. So it's worth to cheque what is there in support.cs because there are a few things like in support we will see HTTP client. That's what the key, the difference you will see. In unit tests, you normally don't see the HTTP client or the real URL.
+
+Where the actual service is running, you basically just call a method by means of giving some input, and you expect some output from that function or a method, and you will basically...
+
+go and compare that actual output as well as the expected output. And there's one thing it's worth to make a note about this.
+
+When I just have executed these two commands, you can see that there is some sort of error is coming up. Only one compilation unit can have a top level statement.
+
+So what does it mean here? So because we have program.cs here, this is also top level statement. And we also have program.cs here, which also has top level statements. So in a particular project structure, there's only one.
+
+you know, top-level statements section is allowed. You can't access more than that, or you can't just use more than that.
+
+So just to avoid this error, what I need to add, I need to add one of this statement in this particular project folder, I mean the project file. And once I go and add this in the KF section here, what just happens, it just looks for only the test, not for the build process.
+
+Okay, so this is just to add default item excludes, exclude some of the bits like the top level statements or whatever, just consider using only for testing, not for as a main project. So that is 1 change I will make. And again, I'll go and execute both statements.
+
+And they should return 0 errors, 0 warnings.
+
+If it returns, it should be straightforward. I think, yes. Overall, what we can see here is...
+
+The number is coming as 9 errors. That's not the case like what we are looking at. Let me just execute the code one after the other.
+
+OK, 9 errors.
+
+Possibly, there are a few errors I need to go and fix.
+
+I don't see anywhere here.
+
+I don't even see any problems. Okay, we'll figure out that why it's coming up. It should just be basically a 0 errors, 0 warnings. I don't see any error here either.
+
+Okay, yeah, it could be some cache, whatever the value is coming up. We'll see. There's another thing we need to add or we need to just go and cheque in terms of the actual.
+
+Support.cs is worth to cheque as I mentioned. There are three entry points. One is for checking.
+
+the invalid operations if there's any kind of invalid operation that comes up.
+
+it should throw this invalid operation exception. And another thing is to cheque the JSON node if there's any kind of the JSON value that is invalid in terms of the body of the JSON content. And this is going to be one of the error message. Okay, it will just read and if there's any sort of mismatch.
+
+It will throw saying that cheque failed, the response body was empty. And there's another entry point we can cheque here, get order async. Again, it will use the HTTP client, attempts to read a particular request, I mean, particular request ID, it will pass that request ID.
+
+And then if it can find it, okay, it will throw this 200 message. And if not, it will just come back with some error message. That's what we will see. So this is about act and some error checking is also there. So somewhere when I go and trigger the actual test case methods,
+
+These methods will play some role behind the scene and they are conducting or they are going to conduct the integration test. And because they are all going to use a real API link. And also there is one point to mention about the timeout. Sometimes you can configure the timeout.
+
+at the client level or the request level, sometimes you can configure the timeout at server level also. So this one is just basically saying this can wait for maybe from 20 seconds time, whatever, so sometimes timeout stuff is also configured. If the response is not returned back to the client, it may just.
+
+through fallback. Okay, so that's something we have already looked at in the previous session. But what generally happens behind the scene is there are three real boundaries which are going to be used. So HTTP routing is going to be used. JSON parsing is going to be used. As I mentioned, there is a JSON parsing is there.
+
+And also SQLite store, if the value is stored and the value can be extracted if the order is stored within the system, if they are, you know, extracted successfully or not, it will cheque and it will involve the server because that's the URL where the server is running and many more. So unit tests generally.
+
+calls only the method, whereas the HTTP client will involve the actual server or actual API endpoint, along with all the dependency injection and many more.
+
+So, once we know these details, how do I basically go and start the test application with known data? So, if we know some existing data already, and we should be able to pass that information or data and conduct some test. So, assume that everything is set up, everything is...
+
+going to work. I'm just going to automate these tests. I don't have to go and execute the test one after the other. There's one script that will do the job for me. And if I go and bring this code, it's a shell script, basically it's for the automation. If I go and use this code, launch it.
+
+So it should basically call various types of test cases and execute those test cases and come back and say, so passing or failing. So that output we can cheque once this command is executed. Let me save this code.
+
+I'm going to run this code within the terminal.
+
+And at some point, yes, we will have some sort of points to compare and contrast and cheque how things work behind the scene.
+
+This one looks like it's failing for some reason.
+
+It failed.
+
+I choose a different folder.
+
+Duplicate statements or attributes.
+
+Yeah, it's still complaining about that.
+
+I'll go and add this in in this other project as well.
+
+I think I've added this wrong place, just add here.
+
+That's where the error is coming up. Let me just go and build it again.
+
+Yeah, and that's 0 errors.
+
+There you go. Okay, because I've just wrote it in the wrong place. That's why it just didn't pick it. Now, after this, I'll just go and execute.
+
+The statement.
+
+This folder has already been used. That's something I have to change it.
+
+That's also used.
+
+Actually, I should drop that folder and then it should work fine.
+
+Okay, yeah. So that has triggered a complete like end-to-end test. Obviously, this is an automated script. And so what it does, basically, it will just go and launch the workspace. It will migrate the database or choose one database. So for every integration test,
+
+There is a possibility that maybe a new workspace is required. So that's what the first three or four or five in the different folders, because it's going to keep track of the new, the log details or the new, the test case details there. So that's why it was expecting me to change the folder name.
+
+Because if you notice that there was an error showing that choose a different folder, earlier evidence is kept in this folder. So we don't want to just conflict with those existing setups and so on. So that's why it just prompted me to choose a different folder. I've selected it and it was just able to communicate with various steps.
+
+And some integration tests are executed and they are looking at the passing state and that nothing has failed. And overall, it just involves various routing. So again, if you go back to that rules, sorry, run.test, you can see that there's some sort of communication. It is expecting a new folder there.
+
+the workspace. Once the workspace is available, it just moves into it. And it is also migrating to a new database. It is also pinpoint that the training failures, if there is any failure occurs within the system, that should be fixed as well. And overall, it generates the outcome like.
+
+yes, a DLL file, and that file will be executed when the build process is successful. So a different workspace is selected, different jobs are executed. So this is automation process, but one thing we should be aware that the process is always going to involve, the integration test is always going to involve.
+
+API endpoint and it's also going to cheque the actual
+
+the business rules or the rules which are actually written in the application code. And it will involve routing, it will involve various things. That's why we are able to see the entire flow, not just a unit testing flow. And it also will also show some extra bits, like if I go and execute a little.
+
+LS command within this within this folder, the LS first three, for example, it should show some sort of the details within. So if I go and execute LS.
+
+Our first.
+
+Um...
+
+I think that's been placed in Run section.
+
+Let me just go and copy that. I want to show what files are actually generated in this section. So there are some log files which are generated within this section. So these log files will have some information about the process, what's being conducted. So if I go back here and say...
+
+API log.
+
+API log, I should see what sort of logs which are actually triggered within that. And if I go and cheque the build log, it should show me the list of app operations will, I mean, have taken place about the build process. And finally, when I show the last, the file.
+
+which basically should reveal some extra details, which are actually, if you see here, this is all about the series of steps which are executed. And I'm sure there is one more file which should reveal some extra information. So let me just try and see the tests.
+
+And the tests are conducted on the, you know, the endpoint and all the test cases are passed and so on. So this log itself confirms that there is something is combining various steps. It includes the routing, HTTP client, actual server, Castrol server, and many more.
+
+So once we know that there are multiple collaborators are involved, this is definitely integration test and it's not a unit test. So that's what we can prove. And the only reason like this example is given in the lab kit or, you know, as part of the example, just to encourage once again you to implement
+
+the integration test in your project. So you must demonstrate there is a clear evidence of integration test. And you may just use a run.py file or a Python based script file is there. As part of the kit, you can use it and run some of the automated tests behind the scene.
+
+And then get the logs, and then show the logs are there within the outcome, and put those logs as evidence to show that there is some clear the communication between end-to-end workflow, starting from HTTP request client or HTTP client until the API.
+
+endpoint and then how the responses are coming back to the client. So you have to show those evidences. That's one of the reason like this example is shown or is given. So make sure that you copy or you demonstrate those in your project. But how do we actually compare whether the...
+
+game related stuff, the workflow. So if you open the game example within the application, you should be able to figure out that. But in terms of HTTP client, status codes, JSON, node, and the deep equals and so on. So how do you, how can we even basically complete a game?
+
+session flow through HTTP. So what are the details we need to look into? What kind of programming, you know, the concepts we should be aware of. So in terms of the cave test, for example, here.
+
+We have program.cs. There are no explicit statements are written yet, but I'm just going to bring some code within this section so that we can run through some of the tests here, like assert statements, and then see how things work. So in terms of understanding this flow, so I'll bring this code.
+
+Into this section.
+
+and highlight few things. So there is a possibility, yes, you can see that the create HTTP client will bring the HTTP client object back to the calling area. And once we get the HTTP client, we can use the client object and post that JSON async request.
+
+And this is a post request. And again, if you go back to this one, this is actually a predefined code. We are not going to write any of the business logic for this one or the implementation logic. This is available in HTTP client JSON extensions. And it's going to take the HTTP client as well as some sort of request URL.
+
+on the request URI and the JSON serialisation and so on. So it will complete its job. All it does is it just completes that the post action based on the URI what we specify and it will come back to this session saying that, okay, it has created some resource. And if you want to compare that created resource with the status code as 201.
+
+So that's going to be a successful test case. And if the order is already been created and you want to cheque what exactly the order is being placed and what sort of resource is there, the JSON, for example, you can verify that one as well, JSON node. Apart from that, you can also cheque whether...
+
+the state of the order is preparing or not. So you can cheque all those things, the confirmed state, and many more. So once we have these things in place, we can say that there are some series of executions that will take place the moment I go and execute this run test.
+
+I'll go back and run tests here. And with this code, maybe I'll just write.
+
+Run test.
+
+And I want to put this one into accepted folder or separate folder. If it throws any error, I'll just change it. But it's going to just place the results within this accepted folder. Anything comes up from the run test. If you take a look at on this one, anything which is going to be written by this one.
+
+it will try to put everything into a folder, a path location which I am giving, and this location is expected. If you notice, there is some sort of the expectation that is a placeholder, a new workspace placeholder I have to provide, and this time I'm providing accepted. But if this folder already exists, you know, it may just complain saying that this folder already there.
+
+Okay, yep, it seems that the folder doesn't exist, so it's able to take that. And all the series of actions, yes, it has managed to connect to that workspace. It has switched to the database, like a.db file that's also available there. And all the series of actions, if you see here, the resources created,
+
+and the state is checked and the preparing state is there, it's legal, it looks fine, and the preparing state is still active and so on. So some series of operations are triggered just because of this SH command, sorry, the shell script I have. If we don't write it, obviously we would.
+
+end up just testing them, all these building blocks, you know, independently, and we will see the asset statements independently, and that's going to take some extra time, but you can automate the process. And once you have this in place, make sure that you get access to the logs and keep those logs as evidences.
+
+and show them in your project work. So there are a few things again, how do we verify whether the return value or the error responses are given, whether they have any kind of absence in terms of the value, the JSON value and so on means we need to cheque the status codes. We have to cheque the rejected workflow also, what to assert, what not.
+
+To assert, and for that example, I mean, to get some understanding of those examples, I've got another code snippet which I'm going to bring it into the next section, that rejected flow within program.css, so we have some rejected flow here because not always this request what we send.
+
+from the client to server. So it is always going to be a passing test. Sometimes a failing test comes up. So this section of the code is all about dealing with various response codes. For example, here, 409, if there's any kind of error before the ready state, if something is attempting to.
+
+collect, for example, something similar to yesterday's example. It should return 409. If it returns 409, it's successful. Otherwise, it would fail. Even if I change this to 400, for example, that's going to be a mismatch because, you know, from the server side, maybe we'll just get only 409, not 400.
+
+if there's any illegal operation or the activity is performed. So if there's any mismatch, they should also be showing as a failing test. For now, let's keep that one as default. And there's another test code, like 400, 400 is tested here. And if all these test cases pass.
+
+They should definitely come back and say, okay, the test cases are passing. Okay, so based on that.
+
+Context, I will go and run this code once again, but this time I'll put in a different workspace.
+
+Okay, so the command is same, but only the destination is going to change to accepted to rejected. And once I execute that, so all sorts of comparison should take place.
+
+And you can see lots of the invalid operations again have been checked. And the queries are returned. The values attempting to collect some item without, you know, checking the status as read, or sorry, ready. And if it's attempting, it's 409, that's considered as illegal.
+
+action. And the next thing is about the refusal of the request. So if there's any kind of the refusal in terms of invalid request is coming up, maybe some URL endpoint you typed in is incorrect. And that may just come back and say, okay, this is invalid and 400 message comes up.
+
+And as you can see, that some unknown status, like we checked a few of them in the previous session also. If there's any kind of the API request you send, which does not exist, any of those correct status or the, I mean, invalid status you provide, code is invalid, whatever, some possible.
+
+you know, the outcomes you can see here.
+
+Overall, the integration test is not only about seeing the positive things, I mean the passing tests, some of the failing, the edge cases also you have to double cheque from your side and ensure that you accommodate these kind of results in your integration test results as part of your final project.
+
+So that is one of the main objectives of showing this example. Sometimes you may ask again, similar situation again, maybe you may ask again, AI to fix a bug or to test, you know, some sort of additional things. And the AI may go and...
+
+maybe add some code within program.cs, assume that it just goes and adds something. For example, in the test cases.
+
+There's one code where accepted comes up, the create statement. I think that's where the create statement is. And if the results are accepted, and you want to just go and execute, I think this should go into this section. I'm in the wrong place. Yeah. So if the...
+
+The results dot accepted is there, and you want to put this one in the try block or if else block, and it may just introduce some new bug. So for example, the code example we have here to be just tested, instead of putting this one in the right return statement, which was correct actually,
+
+But if I put this one into...
+
+I think the results have to be captured. Here, one second.
+
+I should just place it in a wrong.
+
+Save sync, where is that save sync is here? Yep, I think this line can just repeat.
+
+One second, I'm just trying to figure out where this code should go.
+
+I made a note about this, actually.
+
+Message.
+
+This is one of the errors I have to show so that this is something related to the next level code snippet. Okay, one second.
+
+Yeah, I think that should be the right place where I can amend.
+
+Other places I don't have to. Yeah, because it's about the action stuff.
+
+OK, yeah, let me just bring that code.
+
+Yeah, that should be okay because there was no status of the result variable in the previous context.
+
+Once I execute this block, now...
+
+Again, I may have to change the workspace, but let me just go and trigger this command.
+
+Yeah, so if there's any sort of invalid operation, for example, in this code block, what we can see here is if there's any sort of the invalid operation comes up, if the request is not accepted, for example, so there should be some sort of...
+
+error that should trigger and say, okay, this is some sort of invalid operation is generated because the conditions are not met, conditions are not going to work because the JSON, what happens actually with this context in the test case is somewhere we see the.
+
+Deep equals method in every, you know, the section, so deep equal is used, so this deep equals actually verifies each and every field returned by, you know, the actual.
+
+The business logic, if there's anything missing, so let's say some the value is missing within the return value, so that value is being checked by the the deep equals method.
+
+If we comment out this line, for example, in these cases, if we comment out these cheques in all occasions, and there shouldn't be any kind of error, because here, if you notice, it's trying to throw an exception here. It just went all the way here, throwing this is invalid operation exception.
+
+And where this one is called, actually, if you notice that, it's called somewhere here, deep equals. If I go and comment on this block, it should just be fine. But deep equals ensures that the values which are returned by the actual endpoint, they are verified not only in terms of the order of the content.
+
+but it is also about the actual content which is returned. So as we know that there is a way that you can compare individual fields of JSON content, or you can just combine maybe a simple references, whether they're pointing to the same object or not.
+
+So in terms of comparison, you have deep equals, which is always recommended. It will cheque whether the value is actually matching. So if you see here, there is some sort of clear indication that there is some sort of reference is giving that the refusal is there. The deep equals is actually doing the job.
+
+If you comment on this.
+
+If you comment out other things also, so you don't want to verify the deep equals, let's say, and maybe the output is going to be a different thing. So again, I have to choose a different folder. It's an expectation from that script.
+
+And it should skip possibly, yes, some of the bits. Actually, it just picked another error, not malformed. I think, yes, there is one more.
+
+That's what.
+
+Respect, so if I comment out all those bits.
+
+Yeah, some random workspace name I'm giving.
+
+Yeah.
+
+So the idea, once again, just to remind that the deep equals, when you write the asset statements, will ensure that the return values are not only compared in terms of order, but in terms of actual matching values also. But sometimes, yes, when you create maybe a mall.
+
+malformed use cases, if you write some use cases somewhere in your application, let's say you ask once again some sort of automation process to fix bug, this sort of bug, and AI may just go and verify this and may go and uncomment these ones or recommend, okay, there is a need of some comparison.
+
+Deep cheque or the deep equals cheque, because the responses may come back, maybe missing fields are there or mismatch in terms of the body or the structure of the content, so that's where these verifications will help. So, if you don't apply this again, you can see that the tests are passing.
+
+But you have to cheque all possible edge cases when you write the integration test or even unit tests. Okay, so that is one thing I must highlight. So I'm just going to put back that.
+
+Yeah, all of them are now deep equals. Just verify, should be okay.
+
+And there's one more use case. I have to touch base. I think we are almost there to give some decent.
+
+Conclusion to this one again, I will summarise all those points which I've explained, and if you see any sort of malformed the...
+
+in the code is written or the string is written somewhere in your application. So maybe one of the examples I just wanted to give, see the useful context where I should put this one in.
+
+Should be a post-async stuff.
+
+Looking at injecting one fault into the code section and then I'll be just executing that malformed injection stuff. That's something I wanted to show. Just bear with me.
+
+Okay, that should be okay. That one shouldn't disturb that.
+
+This code looks fine as well.
+
+If I had some fault, it should respond to the query what I'm going to run. Otherwise, there's no point.
+
+A little bit like that.
+
+Okay, yeah, I'll skip that one for now. So what I'll just summarise is here. You can of course consider.
+
+One of the bits called...
+
+In P5 milestone.
+
+Just to highlight where the integration test or these sort of things can be demonstrated in P5.
+
+milestones, so failing before passing after test or maybe before and after. So there are some expectations like you have to fill in the gaps. You know, you write the tests, you before the test passes or failures, so you capture the evidence like the tests are there. Make the test as passing.
+
+And you also make the test as failing, like, for example, inject some mistake or some sort of error into the code, and you capture the test as a failing test, capture those outputs. If the tests fail because of so and so, the new the code you inject.
+
+Why the test is failed? You have to basically write or annotate that information as part of your project, and what's the potential solution for it? Again, you will just talk about a few things, like maybe introduction of some rules, and the rules will follow some sort of expectation.
+
+values of the stages and if the value is not matching because of the fault what you inject into your code, so the test will fail. You capture that failing test, you try to fix it again and bring back the status of the test back to the passing. So please do not submit the failing tests.
+
+As part of your submission or the final work, but try to inject some faults, show the evidence that you are verifying the possible edge cases in your project, and don't always go and see the only the happy part. Again, it's just a suggestion, and show as a...
+
+as a part of evidence that you are able to conduct unit test and integration test both. And if you miss out one of those stages, definitely it does not cover the end-to-end the tests, which may just fall back and say, okay, this is not meeting the expectations and so on. So that is one.
+
+Of the suggestions, you should pick it and apply it in your project.
+
+Whether the integration test you demonstrate in on, I mean, one particular service layer or maybe multiple services, it depends on the case or the use case what you pick. But there's always a scope for you to demonstrate the unit test as well as integration test, regardless if the specification says something.
+
+Explicitly or not, you must demonstrate those learning outcomes.
+
+I think if we just go back and see what is the main the project structure.
+
+So initially the project was with only one entry point, I mean the top level entry statements. This was there already. I just brought this new concept or the new the testing example here. And again to show the integration test. And the integration test is possible or is happening just because of the HTTP client is involved.
+
+And it's not a mock object, it's dealing with a real, the environment variable base URL. It's getting the actual, the path or the URI, the location where the server is actually running. So the moment you see this sort of communication is happening between this HTTP client and the actual endpoint.
+
+along with various use cases. That's definitely integration test. It's not a unit test. And again, there are some rules you can specify. Yes, what needs to be done, what exactly has to be executed. I think one of the things which I thought now I just realised what exactly I wanted to show.
+
+So in this case, for example, you have the use case poster as JSON async. For example, I go and replace this.
+
+Okay, now I just realised I go and replace this one as a malformed. For example, if you see here, there is one of the operation that can take place. If you see here the actions and the open curly braces there, that is not going to be the valid, you know, the output. If you...
+
+kind of just replace this object with the help of just one malformed action. And it's going to fail ultimately because this is not going to be a valid JSON value. So it may just come back and say, I mean, the endpoint may come back and say, 400 error message. This is an invalid request.
+
+And this is something related to empty JSON format or whatever. So different types of the reasons why your test case fails. And you should know the actual context of it. That's where you generally rely on deep equals. You can compare. But if you send a.
+
+proper the JSON value as a payload, a request payload, sorry, request payload to the endpoint, it will accept it. But if any of these things miss, for example, there's a field is missing, then your test case most likely will fail. So that was one of the faults I thought I would just highlight. Okay, anyway.
+
+So you have various, the accepted flows are there and the various rejected flows are there. So both cases you have to demonstrate both accepted workflow and the rejected workflow. In your application point of view, the game application point of view, if you are going with the treasure hunt.
+
+Again, it's the same thing about checking the boundaries of the game. What kind of X&Y coordinates are there? If the player already, you know, got the result as won the game, but without collecting the treasure, for example, that's not going to be a valid output. You have to verify.
+
+whether the treasure is actually collected and the player is exiting in a smooth way and then the output shows as, you know, the winning state, that should be fine. Otherwise, if the player hits the wall or these kind of things, you have to show them, I mean, you have to show them that your...
+
+you have conducted some unit test and integration test in your application as evidence. So that's the main objective of this chapter to talk about integration test, unit test again, as although you're already familiar with. But you can just take some sort of examples from these template codes.
+
+And implement them in your project. That is something possible, and you can see that there is an example also about the malformed the state. So, if you see here, maybe this is missing the actual the JSON content. If that is the case, it will throw error and see some possible edge cases and implement them.
+
+In your project, that should be, that should be it.
+
+And just to summarise again, if you go back to the notes section, you try to involve multiple boundaries in integration test. If you don't involve and you're checking only one method or apply method or rules method or something, you definitely are conducting the unit test.
+
+So try to differentiate unit and integration test with suitable example in your project. I think that should be the main objective. And the remaining stuff, some of the instructions are there for you to cheque the lab or the guide as you are already working on the project.
+
+So I'm sure like you should be able to just see the context and apply these learning outcomes. From the previous chapter, the database persistency. From this chapter, again, from the previous chapter, not just persistency, but also about the ACID principles, transaction management, and from this chapter, the integration test or integration.
+
+the unit test, the combination or the comparison between these two. Once you get some understanding, apply and demonstrate that in your project. That should be sufficient. I think that's all I had as part of this session. You may have some questions and I'm sure.
+
+If members have questions, they can reach out on Teams. If not, yes, I'll be just looking forward to catching up with you on one-on-one call in the upcoming sessions. But I'll be online. Any member got any questions, please ask.
+
+and utilise my time if there's anything I can help with. I'll stop recording now. You can stay online, obviously. You can have a look at on the project spec, go through the P5 requirements, Khaleed already posted.
+
+I believe we already shared something. If you have noticed any marking scheme.
+
+Just go through the marking scheme and ask questions if you have any questions for me in this particular call. So.
+
+I'll be just looking forward to receiving those messages if you have any questions. If you don't have any questions, you can carry on with your plans, but just stay online for some time because as we know, the attendance is essential. It's compulsory that you hit those targets in terms of attendance. So.
+
+You just stay on the call, maybe catch up with your team members.
+
+in background or whatever, just let me know if you have any questions for me.
+
+I'll stop the recording.
+
+If you want me to set up...
+
+
+analyse this transcript and tell me 
+
+what kishore has told about the project 5 or p5 or final project all are referencing to the same project
+
+Yes. In this transcript, Project 5, P5, the capstone project, and the final project are all being used by Kishore to refer to the same project.
+
+I went through the transcript specifically looking for every place where Kishore connected the lesson to P5/final-project expectations. Here is the consolidated picture.
+
+What Kishore told you to do for P5
+Kishore's main message was: don't just build a working application. You need to demonstrate that you understand reliability, database transactions, asynchronous programming, testing, failure handling, and evidence collection.
+
+There are two major areas he repeatedly connected to P5:
+
+Database / transaction handling
+Unit testing + integration testing
+1. Use proper database transaction management
+Kishore said that if your P5 application uses a database, you need to think about what happens when multiple database operations belong to one logical operation.
+
+For example:
+
+
+
+Operation starts
+   ↓
+Database change 1 succeeds
+   ↓
+Database change 2 fails
+   ↓
+Do NOT keep change 1
+   ↓
+ROLLBACK
+ 
+The important requirement is:
+
+If one part of a grouped database operation fails, the application should not leave the database in a partially updated/inconsistent state.
+
+ACID principles
+He specifically covered:
+
+A - Atomicity: everything succeeds or everything is rolled back.
+C - Consistency: database rules and constraints remain valid.
+I - Isolation: simultaneous transactions should not interfere incorrectly.
+D - Durability: once a successful transaction is committed, it remains committed.
+For P5
+If your application has a workflow such as:
+
+
+
+Player performs action
+      ↓
+Application updates state
+      ↓
+Database update
+      ↓
+Something fails
+you should ensure that the failed operation doesn't leave incorrect state behind.
+
+2. Use Begin Transaction + Commit/Rollback where appropriate
+Kishore demonstrated the idea of:
+
+
+
+BEGIN TRANSACTION
+ 
+    operation 1
+    operation 2
+    operation 3
+ 
+COMMIT
+If something fails before commit:
+
+
+
+ROLLBACK
+For the C# / EF Core example, he demonstrated the equivalent idea using a transaction around the asynchronous database operations.
+
+The important P5 concept is not merely writing BeginTransactionAsync(). It is demonstrating:
+
+"My related database changes behave as one transaction. If the operation fails, the previous valid state is preserved."
+
+3. Do not remove await just to make something appear to work
+This was one of his strongest practical warnings.
+
+Suppose you have:
+
+
+
+await store.SaveAsync(...);
+return Results.Ok();
+ 
+The application waits for the database operation.
+
+If the database operation fails, your application has an opportunity to see and handle that failure.
+
+But if someone changes it to something equivalent to:
+
+
+
+store.SaveAsync(...);
+return Results.Ok();
+then the API could return:
+
+
+
+200 OK
+before the database operation has actually completed.
+
+So something might fail in the background even though the client has already been told that everything succeeded.
+
+Kishore explicitly connected this with P5
+When your P5 has:
+
+API calls
+database operations
+communication between services
+asynchronous methods
+you should check that asynchronous operations are being correctly awaited.
+
+A useful review rule for your project is:
+
+
+
+async database/API operation
+          ↓
+Is Task returned?
+          ↓
+Is it awaited?
+          ↓
+Can failure propagate correctly?
+4. Do not swallow exceptions
+Kishore demonstrated something like:
+
+
+
+try
+{
+    ...
+}
+catch
+{
+}
+This is an empty catch block.
+
+He specifically warned against this approach.
+
+Why?
+
+Because something can fail, but the application hides the failure.
+
+For P5, he said you should look for such problems and make sure failures/errors are handled rather than simply suppressed.
+
+That doesn't necessarily mean showing the user a huge stack trace. In a proper application you might:
+
+log the technical exception;
+return an appropriate API response;
+show a user-friendly error in the UI.
+5. You should demonstrate failure situations
+This is especially important.
+
+Kishore did not say that you should only demonstrate that everything works.
+
+He encouraged intentionally introducing a fault during testing.
+
+For example:
+
+
+
+Correct code
+     ↓
+Test passes ✅
+ 
+Introduce deliberate fault
+     ↓
+Test fails ❌
+     ↓
+Capture evidence
+ 
+Fix fault
+     ↓
+Test passes ✅
+     ↓
+Capture evidence
+This demonstrates that your test is actually capable of detecting a problem.
+
+6. P5 should include Unit Tests
+Kishore explained that a unit test tests a small isolated piece of logic.
+
+For example, imagine your project has:
+
+
+
+Apply(action)
+You might test:
+
+
+
+Input
+  ↓
+Apply()
+  ↓
+Expected state
+A unit test might check:
+
+Given a player performs a particular action, does the function produce the expected state?
+
+The important point is that a unit test doesn't need to run the whole application.
+
+It focuses on individual:
+
+methods
+functions
+rules
+business logic
+7. P5 should also include Integration Tests
+Kishore was particularly clear here.
+
+He said you should demonstrate both unit testing AND integration testing.
+
+An integration test goes beyond one function.
+
+His examples involved something like:
+
+
+
+HTTP Client
+     ↓
+Routing
+     ↓
+JSON parsing
+     ↓
+Dependency Injection
+     ↓
+Business rules
+     ↓
+Database
+     ↓
+API response
+So if the test uses a real HTTP client against the running API and exercises these components together, that's an integration test.
+
+He repeatedly emphasized the distinction:
+
+Unit test
+
+
+Call one method
+      ↓
+Check expected result
+Integration test
+
+
+HTTP request
+      ↓
+Real API endpoint
+      ↓
+Routing
+      ↓
+Parsing
+      ↓
+Services / DI
+      ↓
+Business logic
+      ↓
+Database
+      ↓
+HTTP response
+8. Don't test only the "happy path"
+This was another major P5 point.
+
+Kishore specifically said you should test accepted and rejected workflows.
+
+For example:
+
+Accepted flow
+
+
+Valid request
+     ↓
+API
+     ↓
+Correct operation
+     ↓
+201 Created ✅
+Rejected flow
+
+
+Invalid action
+     ↓
+API
+     ↓
+Business rule rejects it
+     ↓
+409 Conflict ✅
+Another example:
+
+
+
+Malformed JSON
+     ↓
+API
+     ↓
+Request rejected
+     ↓
+400 Bad Request ✅
+Notice that the second test is still a passing test when the expected result is 400.
+
+That's important.
+
+The "test passing" doesn't mean the API must always return 200. It means:
+
+Actual behaviour == Expected behaviour.
+
+9. Test your status codes
+Kishore specifically used examples including:
+
+200 success
+201 resource created
+400 invalid/bad request
+409 invalid/conflicting operation
+500 server-side failure
+For P5, if your API is expected to reject something with 409, your integration test should assert that specific behaviour.
+
+For example:
+
+
+
+Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+rather than merely asking:
+
+"Did I get some response?"
+
+10. Test the response body too
+He also discussed checking JSON responses and using deeper comparisons.
+
+In simple terms, don't just test:
+
+
+
+Status = 200 ✅
+Also test that the response contains the correct data.
+
+For example:
+
+
+
+{
+  "status": "preparing"
+}
+If your application was supposed to return "preparing" but returned "ready", the test should detect it.
+
+So your integration test could validate:
+
+
+
+HTTP status ✅
+JSON structure ✅
+Expected fields ✅
+Expected values ✅
+Application state ✅
+11. Test malformed/invalid input
+He demonstrated the idea of intentionally sending an invalid or malformed request.
+
+For your project, you should have some tests like:
+
+
+
+Invalid JSON
+Invalid action
+Missing field
+Invalid state transition
+Out-of-range input
+Impossible operation
+Then demonstrate that your application safely rejects them.
+
+This is particularly useful for showing edge-case testing.
+
+12. Capture evidence
+This is probably the most important project-submission point Kishore made.
+
+It isn't enough to say:
+
+"I have performed integration testing."
+
+He wants evidence.
+
+Examples mentioned in the session included:
+
+test output;
+logs;
+passing tests;
+failing tests;
+before/after results;
+static-code-analysis findings.
+For example, your P5 evidence could show:
+
+Evidence 1: test initially fails
+
+
+Expected: 409
+Actual: 200
+ 
+TEST FAILED
+Explain:
+
+The application incorrectly allowed an invalid operation.
+
+Evidence 2: code corrected
+Show the relevant fix.
+
+Evidence 3: same test passes
+
+
+Expected: 409
+Actual: 409
+ 
+TEST PASSED
+Explain:
+
+After correcting the business rule, the API now rejects the invalid operation correctly.
+
+That gives you a much stronger project story than simply showing a screen saying:
+
+
+
+12 tests passed.
+13. Your final submission should NOT contain failing tests
+There is an important distinction here.
+
+Kishore encouraged you to intentionally cause failures during development and capture them as evidence.
+
+But he also explicitly warned:
+
+Do not submit the final project with failing tests.
+
+So:
+
+
+
+During development:
+ 
+Fail ❌
+↓
+Capture evidence
+↓
+Understand cause
+↓
+Fix
+↓
+Pass ✅
+ 
+ 
+FINAL PROJECT:
+ 
+All tests passing ✅
+14. Use static code analysis
+Kishore also connected code quality/static analysis with the P5 evidence.
+
+For example, code such as:
+
+
+
+catch
+{
+}
+might be identified by static analysis tools as problematic.
+
+He mentioned tools such as SonarQube as an example of static code analysis.
+
+The idea is:
+
+
+
+Run analysis
+     ↓
+Identify problem
+     ↓
+Capture result
+     ↓
+Fix problem
+     ↓
+Run again
+     ↓
+Capture improved result
+Again, the important part is the evidence of improvement.
+
+15. Be careful when using AI to write/fix code
+Kishore repeatedly used scenarios such as:
+
+"Let's ask AI to fix this."
+
+But his point wasn't simply that AI should write the project.
+
+His warning was that AI may introduce something technically dangerous, for example:
+
+
+
+store.SaveAsync(...); // removes await
+or:
+
+
+
+catch
+{
+}
+Either change might appear to "fix" a visible problem while actually hiding a deeper issue.
+
+So for P5:
+
+AI-generated code still needs to be reviewed, understood, tested and justified by you.
+
+16. He expects you to show the learning outcomes even if the specification isn't explicit
+This was a very important statement near the end.
+
+Kishore essentially said that even if the project specification doesn't explicitly say:
+
+"Show me a unit test."
+
+or
+
+"Show me an integration test."
+
+you should still demonstrate the learning outcomes.
+
+He specifically stressed demonstrating:
+
+Unit test + Integration test
+
+rather than assuming they aren't required because they aren't explicitly listed somewhere.
+
+So what does Kishore actually expect from your P5?
+From this transcript alone, I would turn his instructions into the following checklist.
+
+P5 area	What you should demonstrate
+Database	Persistent state where relevant
+ACID	Understand transaction reliability
+Transaction management	Related DB changes handled together
+Rollback	Failure doesn't leave partial changes
+Async programming	Correct async/await
+Failure propagation	Errors aren't silently lost
+Exception handling	Avoid empty catch
+Unit testing	Test individual business rules/functions
+Integration testing	Test API + routing + JSON + DI + DB together
+Positive test	Valid operation succeeds
+Negative test	Invalid operation is rejected
+Edge cases	Malformed/incorrect input
+HTTP codes	Assert correct 2xx/4xx/5xx responses
+JSON responses	Assert returned content/values
+Fault injection	Deliberately create a fault during testing
+Evidence	Capture test outputs/logs/screenshots
+Before/after	Show failure → fix → passing result
+Static analysis	Identify and resolve code-quality issues
+AI usage	Review AI-generated changes instead of blindly accepting
+Final state	Tests should pass when you submit
+The P5 flow I think Kishore wants you to demonstrate
+Think about your final project story like this:
+
+
+
+1. Build a feature
+        ↓
+2. Write unit test
+        ↓
+3. Write integration test
+        ↓
+4. Test successful workflow
+        ↓
+5. Test rejected/invalid workflow
+        ↓
+6. Introduce or discover a fault
+        ↓
+7. Capture failing-test evidence
+        ↓
+8. Analyse the reason
+        ↓
+9. Correct the implementation
+        ↓
+10. Run tests again
+        ↓
+11. Capture passing-test evidence
+        ↓
+12. Run code/static analysis
+        ↓
+13. Resolve important findings
+        ↓
+14. Final submission with passing tests
+One important caveat
+Some of the things Kishore discussed are conditional on your P5 architecture.
+
+For example, ACID transactions and BeginTransactionAsync() become directly relevant if your project actually performs database operations that need to be atomic.
+
+So I would not blindly add database transactions just because he demonstrated them in training.
+
+But the testing requirement sounded much stronger. He explicitly encouraged you to demonstrate unit tests, integration tests, accepted/rejected flows, edge cases and evidence.
+
+In one sentence
+Kishore wants P5 to demonstrate not just that your application works, but that you can prove it works, prove it handles failures correctly, test both valid and invalid scenarios, preserve correct database state where applicable, and provide evidence showing failure → investigation → fix → successful tests.
+
+
+
+
+
+
+
+
+
+
+
+
+AI-generated content may be incorrect
